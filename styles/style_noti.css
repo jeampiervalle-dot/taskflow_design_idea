@@ -1,0 +1,139 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh; 
+}
+
+.fondo-pantalla {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('../img/fondo\ nuevo.gif') no-repeat center center fixed;
+    background-size: cover;
+    z-index: -1; 
+    transition: filter 0.5s ease, transform 0.5s ease; 
+}
+
+body:has(.notificaciones:hover) .fondo-pantalla {
+    filter: blur(8px); 
+    transform: scale(1.05); 
+}
+
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+     
+}
+
+.notificaciones {
+    display: flex; 
+    flex-direction: row; 
+    align-items: center; 
+    gap: 30px; 
+    
+    background-color: rgba(19, 17, 17, 0.485);
+    padding: 10px;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease; 
+    
+    
+}
+
+
+.noti-icon {
+    width: 450px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 25px;
+    flex-shrink: 0;
+    
+    
+}
+
+
+.noti-contenido {
+    display: flex;
+    flex-direction: column; 
+    width: 420px; 
+    
+}
+
+.notificaciones h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+    margin-top: 0; 
+}
+
+.menu_noti ul {
+    display: flex;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+
+.menu_noti {
+    background-color: rgba(131, 181, 238, 0.481);
+    padding: 15px;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    align-self: center;
+    margin-bottom: 5px; 
+}
+
+.menu_noti ul li a {
+    color: #e1e4e8;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.menu_noti ul li a:hover {
+    background-color: rgba(196, 221, 249, 0.8);
+    color: #0f172a;
+}
+
+.notificaciones:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.9);
+}
+
+
+.noti-list {
+    background-color: rgba(27, 32, 32, 0.389);
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 25px;
+    border: 1px solid rgba(167, 156, 156, 0.202);
+    padding: 10px;
+    gap: 10px;
+    margin: 0;
+}
+
+.noti-list li {
+    background-color: rgba(255, 255, 255, 0.492);
+    padding: 5px;
+    border-radius: 25px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    list-style: none;
+}
+
+.noti-list li p {
+    margin: 5px 15px; 
+    color: #fff; 
+}

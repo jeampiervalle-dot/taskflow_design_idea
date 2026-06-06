@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="../styles/style2.css">
+   
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        
+
+       <ul class="sidebar_list">
+
+    <!-- LOGO -->
+
+    <li class="element_sidebar element-logo">
+
+        <img class="imagen_logo" src="../img/logo 2.png" alt="">
+
+        <div class="sidebar_hide">
+            <img class="logo_text" src="../img/logo.png" alt="">
+        </div>
+
+    </li>
+
+
+    <!-- TAREAS -->
+
+    <li class="element_sidebar" id="sidebar-tareas">
+        <i class="imagen_logo fa-solid fa-list-check"></i>
+        <div class="sidebar_hide">
+            <p class="sidebar_text">Tareas</p>
+        </div>
+    </li>
+
+    <!-- NOTIFICACIONES -->
+
+    <li class="element_sidebar">
+
+        <i class="imagen_logo fa-solid fa-bell"></i>
+
+        <div class="sidebar_hide">
+            <p class="sidebar_text">Notificaciones</p>
+        </div>
+
+    </li>
+
+
+    <!-- SALIR -->
+
+    <li class="element_sidebar" id="btn-salir">
+        <i class="imagen_logo fa-solid fa-right-from-bracket"></i>
+        <div class="sidebar_hide">
+            <p class="sidebar_text">Salir</p>
+        </div>
+
+    </li>
+
+    <li class="element_sidebar profile_item">
+
+    <img src="../img/giphy.gif" alt="Perfil" class="profile_img">
+
+    <div class="sidebar_hide">
+        <p class="sidebar_text">Jean</p>
+    </div>
+
+</li>
+
+
+
+
+</ul>
+    </aside>
+
+    <main class="dashboard_main">
+
+        <section class="dashboard_header">
+            <div>
+                <p class="dashboard_title">Dashboard</p>
+                <h1 id="greetingText">Hola, Jean</h1>
+            </div>
+            <div class="dashboard_cards">
+                <article class="card card-primary">
+                    <span class="card-label">Tareas pendientes</span>
+                    <strong id="pendingCount">0</strong>
+                </article>
+                <article class="card card-secondary">
+                    <span class="card-label">Próxima tarea</span>
+                    <strong id="nextTaskTitle">No hay tareas próximas</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="tasks_section" id="tasksSection">
+            <div class="section_header">
+                <h2>Tus tareas</h2>
+            </div>
+            <div id="taskList" class="task_list"></div>
+        </section>
+
+    </main>
+
+    <div class="modal_overlay hidden" id="taskModal">
+        <div class="task_modal">
+            <div class="modal_header">
+                <h2>Crear nueva tarea</h2>
+                <button class="close_modal" id="closeTaskModal">×</button>
+            </div>
+            <form id="taskForm">
+                <label>
+                    Título
+                    <input type="text" id="taskTitle" placeholder="Nombre de la tarea" required>
+                </label>
+                <label>
+                    Descripción
+                    <textarea id="taskDescription" placeholder="Descripción breve" rows="3"></textarea>
+                </label>
+                <div class="form_row">
+                    <label>
+                        Fecha
+                        <input type="date" id="taskDate" required>
+                    </label>
+                    <label>
+                        Hora
+                        <input type="time" id="taskTime" required>
+                    </label>
+                </div>
+                <div class="form_row">
+                    <label>
+                        Estado
+                        <select id="taskStatus">
+                            <option value="pending">Pendiente</option>
+                            <option value="completed">Completada</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="submit" class="primary-btn">Guardar tarea</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast_popup hidden" id="taskToast">
+        <strong id="toastTitle">Tarea próxima</strong>
+        <p id="toastMessage">Tienes una tarea pendiente dentro de poco.</p>
+        <button class="toast_close" id="closeToast">Cerrar</button>
+    </div>
+
+    <button class="create-task-btn" aria-label="Crear tarea">
+        <i class="fa-solid fa-plus"></i>
+        <span class="btn-label">Crear tarea</span>
+    </button>
+
+    <script src="../js/script2.js"></script>
+
+</body>
+</html>

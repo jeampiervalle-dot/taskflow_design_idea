@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+
+    <link rel="stylesheet" href="../styles/style.css">
+    
+</head>
+
+<body>
+
+<img src="../img/logo.png" alt="Login Art" class="logo">
+
+
+<!-- CONTENEDOR -->
+<div class="contenedor-login">
+
+
+    <!-- LOGIN -->
+    <div class="login active-panel" id="loginPanel">
+
+        <img src="../img/icono pantalla.png" alt="Login Art" class="imagen_login">
+
+        <div class="formulario-derecho">
+
+            <h2>iniciar sesion</h2>
+
+            <form>
+
+                <input type="text" placeholder="usuario">
+
+                <input type="password" placeholder="contraseña">
+
+                <a href="login_beta.html">
+
+                    <button type="button" id="btn-logindash">
+                        iniciar sesion
+                    </button>
+
+                </a>
+
+                <!-- BOTON REGISTER -->
+                <button type="button" onclick="mostrarRegister()">
+                    registrarse
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- REGISTER -->
+    <div class="login hidden-right" id="registerPanel">
+
+        <img src="../img/fondo 3.png" alt="Register Art" class="imagen_login">
+
+        <div class="formulario-derecho">
+
+            <h2>crear cuenta</h2>
+
+            <form>
+
+                <input type="text" placeholder="usuario">
+
+                <input type="email" placeholder="correo">
+
+                <input type="password" placeholder="contraseña">
+
+                <input type="password" placeholder="vuelve a escribir la contraseña">
+
+
+
+                <button type="button">
+                    crear cuenta
+                </button>
+
+                <button type="button" onclick="mostrarLogin()">
+                    volver
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<a href="https://github.com/jeampiervalle-dot">
+
+    <img id="icon_gib" src="../img/icongib.gif" alt="Login Art" class="fondo_login">
+
+</a>
+
+
+<div id="miPopup" class="overlay-popup">
+
+    <div class="popup-box">
+
+        <h3>hola bienvenido</h3>
+
+        <p>presiona en continuar para acceder</p>
+
+        <img id="img" src="../img/fondo_2.jpg" alt="Popup Image">
+
+        <button class="btn-cerrar" onclick="cerrarPopup()">
+            continuar
+        </button>
+
+    </div>
+
+</div>
+
+
+<img id="icon_gib2" src="../img/giphy.gif" alt="Login Art" class="fondo_login">
+
+
+<script src="../js/script.js"></script>
+
+
+<div class="transicion" id="transicion"></div>
+
+</body>
+
+</html>

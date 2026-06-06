@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <link rel="stylesheet" href="../styles/style-listatarea.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page_wrapper">
+        <header class="page_header">
+            <div>
+                <h1>Lista de tareas</h1>
+                <p>Revisa todas tus tareas guardadas, actualiza su estado y elimina las completadas fácilmente.</p>
+            </div>
+            <div class="nav_buttons">
+                <a href="login_beta.html" class="secondary-btn">Volver al dashboard</a>
+            </div>
+        </header>
+
+        <section class="task_summary">
+            <article class="summary_card">
+                <span>Total de tareas</span>
+                <strong id="totalCount">0</strong>
+            </article>
+            <article class="summary_card">
+                <span>Tareas pendientes</span>
+                <strong id="pendingCount">0</strong>
+            </article>
+            <article class="summary_card">
+                <span>Tareas completadas</span>
+                <strong id="completedCount">0</strong>
+            </article>
+            <article class="summary_card">
+                <span>Próxima tarea</span>
+                <strong id="nextTask">No hay tareas próximas</strong>
+            </article>
+        </section>
+
+        <section class="task_list_section">
+            <div class="task_list_header">
+                <h2>Tus tareas guardadas</h2>
+                <span class="highlight">Haz clic en los botones para actualizar el estado o eliminar tareas.</span>
+            </div>
+            <div id="taskList" class="task_list"></div>
+            
+            <!-- CREATE-TASK-MODAL: START -->
+            <div class="modal_overlay hidden" id="taskModal">
+                <div class="task_modal">
+                    <div class="modal_header">
+                        <h2>Crear nueva tarea</h2>
+                        <button class="close_modal" id="closeTaskModal">×</button>
+                    </div>
+                    <form id="taskForm">
+                        <label>
+                            Título
+                            <input type="text" id="taskTitle" placeholder="Nombre de la tarea" required>
+                        </label>
+                        <label>
+                            Descripción
+                            <textarea id="taskDescription" placeholder="Descripción breve" rows="3"></textarea>
+                        </label>
+                        <div class="form_row">
+                            <label>
+                                Fecha
+                                <input type="date" id="taskDate" required>
+                            </label>
+                            <label>
+                                Hora
+                                <input type="time" id="taskTime" required>
+                            </label>
+                        </div>
+                        <div class="form_row">
+                            <label>
+                                Estado
+                                <select id="taskStatus">
+                                    <option value="pending">Pendiente</option>
+                                    <option value="completed">Completada</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">Guardar tarea</button>
+                    </form>
+                </div>
+            </div>
+            <!-- CREATE-TASK-MODAL: END -->
+    
+              <div class="modal_overlay hidden" id="editTaskModal" hidden>
+                <div class="task_modal">
+                    <div class="modal_header">
+                        <h2>Editar tarea</h2>
+                        <button class="close_modal" id="closeEditModal">×</button>
+                    </div>
+                    <form id="editTaskForm">
+                        <input type="hidden" id="editTaskId">
+                        <label>
+                            Título
+                            <input type="text" id="editTaskTitle" placeholder="Nombre de la tarea" required>
+                        </label>
+                        <label>
+                            Descripción
+                            <textarea id="editTaskDescription" placeholder="Descripción breve" rows="3"></textarea>
+                        </label>
+                        <div class="form_row">
+                            <label>
+                                Fecha
+                                <input type="date" id="editTaskDate" required>
+                            </label>
+                            <label>
+                                Hora
+                                <input type="time" id="editTaskTime" required>
+                            </label>
+                        </div>
+                        <div class="form_row">
+                            <label>
+                                Estado
+                                <select id="editTaskStatus">
+                                    <option value="pending">Pendiente</option>
+                                    <option value="completed">Completada</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">Guardar tarea</button>
+                    </form>
+                </div>
+            </div>
+            <!-- EDIT-TASK-MODAL: END -->
+            <div id="noTasksSection" class="task_empty hidden">
+                <h3>No hay tareas disponibles</h3>
+                <p>Tu lista de tareas está vacía. Regresa al dashboard para crear nuevas tareas y vuelve a cargar esta página.</p>
+                <a href="login_beta.html" class="primary-btn">Ir al dashboard</a>
+            </div>
+        </section>
+    </div>
+
+    <button class="create-task-btn" aria-label="Crear tarea" id="openCreateModal">
+        <i class="fa-solid fa-plus"></i>
+        <span class="btn-label">Crear tarea</span>
+    </button>
+
+    <script src="../js/listatarea.js"></script>
+</body>
+</html>

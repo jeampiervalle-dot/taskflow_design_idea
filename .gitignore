@@ -1,0 +1,26 @@
+# OS (Windows / macOS / Linux)
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / tooling (no se usan en el proyecto, pero por si acaso)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos temporales del sistema
+*.tmp
+*.bak
+*.log
